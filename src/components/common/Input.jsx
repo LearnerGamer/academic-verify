@@ -1,10 +1,10 @@
-export default function Input({
-  label,
-  hint,
-  error,
-  className = '',
-  ...props
-}) {
+import { forwardRef } from 'react'
+import PropTypes from 'prop-types'
+
+const Input = forwardRef(function Input(
+  { label, hint, error, className = '', ...props },
+  ref
+) {
   return (
     <label className="block">
       {label ? (
@@ -13,6 +13,7 @@ export default function Input({
         </div>
       ) : null}
       <input
+        ref={ref}
         className={[
           'w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20',
           'dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500',
@@ -32,5 +33,14 @@ export default function Input({
       ) : null}
     </label>
   )
+})
+
+Input.propTypes = {
+  label: PropTypes.string,
+  hint: PropTypes.string,
+  error: PropTypes.string,
+  className: PropTypes.string,
 }
+
+export default Input
 
